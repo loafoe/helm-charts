@@ -412,6 +412,13 @@ database:
   cnpg: true
   # Database identifier (defaults to release fullname)
   identifier: ""
+  # Name of the Secret the Deployment reads DATABASE_* env vars from. Empty
+  # (default) = this release's own claim secret
+  # (<fullname>-postgres-connection). Set this during a CNPG major-version
+  # upgrade cutover (postgres-cnpg's majorUpgrade parameter) to point the app
+  # at a DIFFERENT, already-migrated-and-validated claim's connection
+  # Secret, instead of renaming/recreating this claim.
+  connectionSecretOverride: ""
   # Database size: small, medium, large
   size: "small"
   # PostgreSQL engine version ("17.x" or later). Empty (default) = not

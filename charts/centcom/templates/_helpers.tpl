@@ -24,6 +24,20 @@ If release name contains chart name it will be used as a full name.
 {{- end }}
 
 {{/*
+Name of the Secret the Deployment reads DATABASE_* env vars from. Defaults to
+the Secret this chart's own database.yaml claim writes to
+({{ centcom.fullname }}-postgres-connection) - but is overridable via
+.Values.database.connectionSecretOverride, for a CNPG major-version-upgrade
+cutover (see loafoe/crossplane-compositions' postgres-cnpg majorUpgrade
+parameter): point this at a DIFFERENT Postgres claim's connection Secret
+(e.g. a parallel claim's <other-claim-name>-postgres-connection) to cut the
+app over to it without renaming/recreating this claim.
+*/}}
+{{- define "centcom.postgresConnectionSecretName" -}}
+{{- .Values.database.connectionSecretOverride | default (printf "%s-postgres-connection" (include "centcom.fullname" .)) }}
+{{- end }}
+
+{{/*
 Create chart name and version as used by the chart label.
 */}}
 {{- define "centcom.chart" -}}

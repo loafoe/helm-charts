@@ -127,32 +127,32 @@ spec:
             - name: DATABASE_HOST
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: host
             - name: DATABASE_PORT
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: port
             - name: DATABASE_NAME
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: database
             - name: DATABASE_USER
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: username
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: password
             - name: DATABASE_SSLMODE
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "centcom.fullname" . }}-postgres-connection
+                  name: {{ include "centcom.postgresConnectionSecretName" . }}
                   key: sslmode
                   optional: true
           {{- end }}
