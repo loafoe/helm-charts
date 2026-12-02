@@ -1,6 +1,6 @@
 # centcom
 
-![Version: 0.104.0](https://img.shields.io/badge/Version-0.104.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.400.2](https://img.shields.io/badge/AppVersion-v0.400.2-informational?style=flat-square)
+![Version: 0.105.0](https://img.shields.io/badge/Version-0.105.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.400.2](https://img.shields.io/badge/AppVersion-v0.400.2-informational?style=flat-square)
 
 MCP server for managing multiple centcom-satellite instances
 
@@ -48,6 +48,7 @@ MCP server for managing multiple centcom-satellite instances
 | database.barmanBackup.retentionDays | int | `7` |  |
 | database.barmanBackup.scheduleBaseBackup | string | `""` |  |
 | database.cnpg | bool | `true` |  |
+| database.connectionSecretOverride | string | `""` |  |
 | database.databaseName | string | `"picomcp"` |  |
 | database.enabled | bool | `false` |  |
 | database.engineVersion | string | `""` |  |
