@@ -3,6 +3,25 @@ entries:
   centcom:
   - apiVersion: v2
     appVersion: v0.400.2
+    created: "2026-12-03T05:41:14.111568995Z"
+    description: MCP server for managing multiple centcom-satellite instances
+    digest: 695e1fe28d2fa4ec631d742bee7c991d6efab89a8b17976c4480b0923e4e4f72
+    home: https://github.com/loafoe/centcom
+    keywords:
+    - kubernetes
+    - mcp
+    - spiffe
+    - ai
+    maintainers:
+    - email: andy.lo-a-foe@philips.com
+      name: Andy Lo-A-Foe
+    name: centcom
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/centcom-0.105.1/centcom-0.105.1.tgz
+    version: 0.105.1
+  - apiVersion: v2
+    appVersion: v0.400.2
     created: "2026-12-02T01:01:03.795719937Z"
     description: MCP server for managing multiple centcom-satellite instances
     digest: 66e804010ab46cc3895f8e2b69f964599cc877572df3d96fbe6c5a5ca20004b8
@@ -3299,4 +3318,4 @@ entries:
     urls:
     - https://loafoe.github.io/helm-charts/solgate-0.0.12.tgz
     version: 0.0.12
-generated: "2026-12-02T01:01:04.011131177Z"
+generated: "2026-12-03T05:41:14.111779903Z"
