@@ -123,7 +123,7 @@ spec:
                   key: client-secret
                   {{- end }}
           {{- end }}
-          {{- if .Values.database.enabled }}
+          {{- if or .Values.database.enabled .Values.database.connectionSecretOverride }}
             - name: DATABASE_HOST
               valueFrom:
                 secretKeyRef:
