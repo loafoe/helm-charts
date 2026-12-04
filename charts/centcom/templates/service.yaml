@@ -11,10 +11,12 @@ spec:
       targetPort: http
       protocol: TCP
       name: http
+    {{- if not .Values.server.mcpPublic }}
     - port: {{ .Values.server.mcpPort | default 3000 }}
       targetPort: mcp
       protocol: TCP
       name: mcp
+    {{- end }}
     - port: {{ .Values.metrics.port | default 9090 }}
       targetPort: metrics
       protocol: TCP

@@ -198,9 +198,11 @@ spec:
             - name: http
               containerPort: {{ .Values.service.port }}
               protocol: TCP
+            {{- if not .Values.server.mcpPublic }}
             - name: mcp
               containerPort: {{ .Values.server.mcpPort | default 3000 }}
               protocol: TCP
+            {{- end }}
             - name: metrics
               containerPort: {{ .Values.metrics.port | default 9090 }}
               protocol: TCP

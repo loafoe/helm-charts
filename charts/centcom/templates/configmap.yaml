@@ -9,7 +9,20 @@ data:
     server:
       transport: {{ .Values.server.transport | quote }}
       port: {{ .Values.server.port }}
+      {{- /*
+      server.mcpPublic collapses /mcp onto the same port as the UI/API, which
+      is the only port the public HTTPRoute forwards to - this is the toggle
+      that exposes /mcp (and its OAuth protected-resource metadata) to the
+      internet. Equal ports already make centcom itself serve /mcp co-located
+      on the main mux (internal/mcp/server.go) with no other code change;
+      when false (default), /mcp stays on its own cluster-internal listener
+      (server.mcpPort, default 3000), unreachable from outside.
+      */}}
+      {{- if .Values.server.mcpPublic }}
+      mcp_port: {{ .Values.server.port }}
+      {{- else }}
       mcp_port: {{ .Values.server.mcpPort | default 3000 }}
+      {{- end }}
       {{- if .Values.server.baseURL }}
       base_url: {{ .Values.server.baseURL | quote }}
       {{- end }}
