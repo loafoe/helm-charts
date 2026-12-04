@@ -1,6 +1,6 @@
 # centcom
 
-![Version: 0.105.1](https://img.shields.io/badge/Version-0.105.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.400.2](https://img.shields.io/badge/AppVersion-v0.400.2-informational?style=flat-square)
+![Version: 0.106.0](https://img.shields.io/badge/Version-0.106.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.400.2](https://img.shields.io/badge/AppVersion-v0.400.2-informational?style=flat-square)
 
 MCP server for managing multiple centcom-satellite instances
 
@@ -118,6 +118,7 @@ MCP server for managing multiple centcom-satellite instances
 | securityContext.readOnlyRootFilesystem | bool | `true` |  |
 | server.baseURL | string | `""` |  |
 | server.mcpPort | int | `3000` |  |
+| server.mcpPublic | bool | `false` |  |
 | server.port | int | `8080` |  |
 | server.transport | string | `"sse"` |  |
 | service.port | int | `8080` |  |
