@@ -1105,6 +1105,28 @@ entries:
     version: 0.52.0
   fleetcom:
   - apiVersion: v2
+    appVersion: 0.79.2
+    created: "2026-12-05T19:12:46.982231516Z"
+    description: fleetcom - OIDC-protected web UI over the k3s-on-ec2 fleet API (clusters,
+      accounts, hosted zones, jobs with live logs, workers)
+    digest: a384b82005a013478fc5e4e6881cdd6800c8822dec413ce7e16890674829f3b1
+    home: https://github.com/loafoe/k3s-on-ec2
+    keywords:
+    - kubernetes
+    - k3s
+    - fleet
+    - ui
+    maintainers:
+    - email: andy.lo-a-foe@philips.com
+      name: Andy Lo-A-Foe
+    name: fleetcom
+    sources:
+    - https://github.com/loafoe/k3s-on-ec2
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/fleetcom-0.1.31/fleetcom-0.1.31.tgz
+    version: 0.1.31
+  - apiVersion: v2
     appVersion: 0.79.1
     created: "2026-12-04T17:54:47.703346639Z"
     description: fleetcom - OIDC-protected web UI over the k3s-on-ec2 fleet API (clusters,
@@ -3447,4 +3469,4 @@ entries:
     urls:
     - https://loafoe.github.io/helm-charts/solgate-0.0.12.tgz
     version: 0.0.12
-generated: "2026-12-04T22:52:26.299566379Z"
+generated: "2026-12-05T19:12:46.982610467Z"
