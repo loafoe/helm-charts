@@ -62,19 +62,24 @@ server:
   transport: "sse"
   # Port for the UI/API HTTP server (this is the port fronted by the public HTTPRoute)
   port: 8080
-  # Port for the Streamable HTTP MCP endpoint (/mcp), served on a SEPARATE
-  # listener so it is NOT covered by the public HTTPRoute. In-cluster clients
-  # (e.g. picoclaw) reach it at <svc>:3000/mcp.
+  # Port for the Streamable HTTP MCP endpoint (/mcp). When mcpPublic (below)
+  # is false, this is a SEPARATE listener so it is NOT covered by the public
+  # HTTPRoute. In-cluster clients (e.g. picoclaw, hermes-agent) always reach
+  # /mcp at <svc>:3000/mcp regardless of mcpPublic's value - the Service
+  # renders this port unconditionally (templates/service.yaml), retargeting
+  # it at the main `http` listener when mcpPublic collapses /mcp there. So
+  # no in-cluster consumer's URL ever needs to change when mcpPublic is
+  # toggled either direction.
   mcpPort: 3000
-  # Set true to expose /mcp (and its RFC 9728 OAuth protected-resource
+  # Set true to ALSO expose /mcp (and its RFC 9728 OAuth protected-resource
   # metadata) on the same port as the UI/API, i.e. on the public HTTPRoute -
   # this is what lets an external MCP client (e.g. a personal Claude
   # Desktop/Claude Code/claude.ai custom connector) reach /mcp at all. When
-  # true, mcpPort above is ignored (co-served on `port` instead) and the
-  # chart stops declaring a separate mcp container/Service port. Off by
-  # default: this reopens a public attack surface that was deliberately
-  # closed - only turn on for a deployment that actually wants external MCP
-  # clients.
+  # true, the app's own /mcp listener moves onto `port` instead of mcpPort,
+  # but mcpPort above keeps working unchanged for in-cluster callers (see
+  # mcpPort's own comment). Off by default: this reopens a public attack
+  # surface that was deliberately closed - only turn on for a deployment
+  # that actually wants external MCP clients.
   mcpPublic: false
   # Base URL for SSE server (required for external access)
   # This URL is sent to clients so they know where to POST messages

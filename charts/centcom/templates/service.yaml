@@ -11,12 +11,23 @@ spec:
       targetPort: http
       protocol: TCP
       name: http
-    {{- if not .Values.server.mcpPublic }}
+    # Stable in-cluster /mcp port, independent of server.mcpPublic - every
+    # in-cluster caller (hermes-agent, picoclaw, any future consumer) can
+    # always reach /mcp at <svc>:{{ .Values.server.mcpPort | default 3000 }}/mcp, whether or not /mcp is
+    # ALSO co-served on the public `http` port. When mcpPublic is false,
+    # /mcp has its own dedicated listener (targetPort: mcp, see
+    # deployment.yaml); when true, /mcp is served on the same listener as
+    # the main UI/API port, so this just targets that instead - a Service
+    # can have two ports share one targetPort. Before this, mcpPublic:true
+    # made the chart stop rendering this port at all, silently breaking
+    # every hardcoded :mcpPort/mcp in-cluster caller on dip-ce-k3s-eu
+    # (2026-12-04/05) when mcpPublic was first turned on there. Now this
+    # port is unconditional, so flipping mcpPublic either direction never
+    # requires any in-cluster consumer to change its URL again.
     - port: {{ .Values.server.mcpPort | default 3000 }}
-      targetPort: mcp
+      targetPort: {{ if .Values.server.mcpPublic }}http{{ else }}mcp{{ end }}
       protocol: TCP
       name: mcp
-    {{- end }}
     - port: {{ .Values.metrics.port | default 9090 }}
       targetPort: metrics
       protocol: TCP
