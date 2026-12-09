@@ -58,6 +58,13 @@ data:
           {{ $k }}: {{ $v | quote }}
           {{- end }}
         {{- end }}
+        {{- if .description }}
+        description: {{ .description | quote }}
+        {{- end }}
+        {{- with .servesClusters }}
+        serves_clusters:
+          {{- toYaml . | nindent 8 }}
+        {{- end }}
         tenants:
           {{- range .tenants }}
           - id: "{{ .id }}"
@@ -73,6 +80,13 @@ data:
               {{- range $k, $v := . }}
               {{ $k }}: {{ $v | quote }}
               {{- end }}
+            {{- end }}
+            {{- if .description }}
+            description: {{ .description | quote }}
+            {{- end }}
+            {{- with .servesClusters }}
+            serves_clusters:
+              {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
       {{- end }}

@@ -140,6 +140,14 @@ backends:
     # -- Optional static headers sent toward this backend on every request
     headers: {}
 
+    # -- Fallback description for tenants that don't set their own (see
+    # tenants[].description below) — set it here when every tenant on this
+    # backend shares the same data-scope hint.
+    description: ""
+    # -- Fallback serves_clusters for tenants that don't set their own, same
+    # inheritance rule as description above.
+    servesClusters: []
+
     # -- Backend-level credential (optional). Used as the downstream token
     # when a tenant of this backend does not supply its own credentialSecret
     # (e.g. github: each tenant has its own PAT, so this is usually empty; a
@@ -245,6 +253,20 @@ backends:
           key: token
           create: false
           value: ""
+        # -- Optional free-text hint, surfaced to the calling LLM via
+        # list_instances and the tenant argument's schema, about what this
+        # tenant's backend actually covers. A tenant id names one thing (e.g.
+        # a cluster) but its backend may be a shared sink for several — a
+        # Grafana instance named after one cluster that also holds
+        # OTLP-shipped telemetry for others is the motivating case. Falls
+        # back to the backend-level description above when unset.
+        description: ""
+        # -- Optional machine-listable companion to description: the set of
+        # clusters/systems whose data is actually reachable through this
+        # tenant. Not every backend has a meaningful notion of "clusters"
+        # (e.g. github-mcp-server) — leave empty where it doesn't apply.
+        # Falls back to the backend-level servesClusters above when unset.
+        servesClusters: []
       - id: team-data
         groups: ["data-eng"]
         headers:
