@@ -3380,6 +3380,18 @@ entries:
   mt-mcp-proxy:
   - apiVersion: v2
     appVersion: 0.3.3
+    created: "2026-12-09T12:34:35.816976721Z"
+    description: A generic multi-tenant JWT/OIDC auth gateway that fronts any streamable-HTTP
+      MCP server (e.g. github-mcp-server, mcp-grafana) with group-based tenant routing
+      and per-tenant credential injection.
+    digest: a92351b84367c615f968b2d162028af403f309f7325adfdb861ca5b9c33c88cd
+    name: mt-mcp-proxy
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/mt-mcp-proxy-0.6.0/mt-mcp-proxy-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
+    appVersion: 0.3.3
     created: "2026-11-19T11:44:33.350689437Z"
     description: A generic multi-tenant JWT/OIDC auth gateway that fronts any streamable-HTTP
       MCP server (e.g. github-mcp-server, mcp-grafana) with group-based tenant routing
@@ -3510,4 +3522,4 @@ entries:
     urls:
     - https://loafoe.github.io/helm-charts/solgate-0.0.12.tgz
     version: 0.0.12
-generated: "2026-12-05T23:00:00.101350487Z"
+generated: "2026-12-09T12:34:35.817317119Z"
