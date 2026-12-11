@@ -2126,6 +2126,28 @@ entries:
     version: 0.2.1
   k3s-fleet:
   - apiVersion: v2
+    appVersion: 0.81.2
+    created: "2026-12-11T15:04:32.10565813Z"
+    description: Fleet API for k3s-on-ec2 clusters - HTTP API (OIDC) and Pulumi job
+      workers, backed by PostgreSQL (CloudNativePG)
+    digest: 6577e4870e6c227db74652bb26c812b2075027c63c0dec66b87e182738d707db
+    home: https://github.com/loafoe/k3s-on-ec2
+    keywords:
+    - kubernetes
+    - k3s
+    - pulumi
+    - fleet
+    maintainers:
+    - email: andy.lo-a-foe@philips.com
+      name: Andy Lo-A-Foe
+    name: k3s-fleet
+    sources:
+    - https://github.com/loafoe/k3s-on-ec2
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/k3s-fleet-0.1.55/k3s-fleet-0.1.55.tgz
+    version: 0.1.55
+  - apiVersion: v2
     appVersion: 0.81.1
     created: "2026-12-11T14:02:23.321892702Z"
     description: Fleet API for k3s-on-ec2 clusters - HTTP API (OIDC) and Pulumi job
@@ -3632,4 +3654,4 @@ entries:
     urls:
     - https://loafoe.github.io/helm-charts/solgate-0.0.12.tgz
     version: 0.0.12
-generated: "2026-12-11T14:02:23.322950101Z"
+generated: "2026-12-11T15:04:32.106145615Z"
