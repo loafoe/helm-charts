@@ -2,8 +2,8 @@ apiVersion: v2
 name: k3s-fleet
 description: Fleet API for k3s-on-ec2 clusters - HTTP API (OIDC) and Pulumi job workers, backed by PostgreSQL (CloudNativePG)
 type: application
-version: 0.1.73
-appVersion: "0.90.6"
+version: 0.1.74
+appVersion: "0.90.7"
 keywords:
   - kubernetes
   - k3s
