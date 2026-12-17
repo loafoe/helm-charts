@@ -2,7 +2,7 @@ apiVersion: v2
 name: centcom
 description: MCP server for managing multiple centcom-satellite instances
 type: application
-version: 0.108.0
+version: 0.109.0
 appVersion: "v0.433.0"
 keywords:
   - kubernetes

@@ -9,6 +9,17 @@ environmentConfig:
 
 replicaCount: 1
 
+# RollingUpdate strategy. Defaults match Kubernetes' own built-in default
+# (maxSurge 25%, maxUnavailable 25%) so leaving this unset changes nothing.
+# A surge pod needs a free slot on an existing node before the old one is
+# removed; on a tightly bin-packed cluster (Karpenter consolidation with no
+# reserved headroom) that can make a rollout's surge pod hit FailedScheduling
+# and wait ~15-90s for a brand-new node. Setting maxSurge: 0 avoids ever
+# needing extra room - a rollout only ever frees a slot, never needs one.
+deploymentStrategy:
+  maxSurge: 25%
+  maxUnavailable: 25%
+
 image:
   repository: ghcr.io/loafoe/centcom
   pullPolicy: IfNotPresent
