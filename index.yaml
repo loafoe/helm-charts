@@ -1143,6 +1143,28 @@ entries:
     version: 0.52.0
   fleetcom:
   - apiVersion: v2
+    appVersion: 0.90.18
+    created: "2026-12-19T23:39:29.735273867Z"
+    description: fleetcom - OIDC-protected web UI over the k3s-on-ec2 fleet API (clusters,
+      accounts, hosted zones, jobs with live logs, workers)
+    digest: ff0ec69a6e2caac3def03d25276e98fec13efb95f559d3a115a739ff20dd3805
+    home: https://github.com/loafoe/k3s-on-ec2
+    keywords:
+    - kubernetes
+    - k3s
+    - fleet
+    - ui
+    maintainers:
+    - email: andy.lo-a-foe@philips.com
+      name: Andy Lo-A-Foe
+    name: fleetcom
+    sources:
+    - https://github.com/loafoe/k3s-on-ec2
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/fleetcom-0.1.58/fleetcom-0.1.58.tgz
+    version: 0.1.58
+  - apiVersion: v2
     appVersion: 0.90.17
     created: "2026-12-19T23:18:29.291511278Z"
     description: fleetcom - OIDC-protected web UI over the k3s-on-ec2 fleet API (clusters,
@@ -2672,6 +2694,28 @@ entries:
     - https://github.com/loafoe/helm-charts/releases/download/go-ocpp-server-0.2.1/go-ocpp-server-0.2.1.tgz
     version: 0.2.1
   k3s-fleet:
+  - apiVersion: v2
+    appVersion: 0.90.18
+    created: "2026-12-19T23:39:29.923964177Z"
+    description: Fleet API for k3s-on-ec2 clusters - HTTP API (OIDC) and Pulumi job
+      workers, backed by PostgreSQL (CloudNativePG)
+    digest: 401467a4f38c490770a1d4873f254f5371016a60a10e01eaee219e0a7be0f30f
+    home: https://github.com/loafoe/k3s-on-ec2
+    keywords:
+    - kubernetes
+    - k3s
+    - pulumi
+    - fleet
+    maintainers:
+    - email: andy.lo-a-foe@philips.com
+      name: Andy Lo-A-Foe
+    name: k3s-fleet
+    sources:
+    - https://github.com/loafoe/k3s-on-ec2
+    type: application
+    urls:
+    - https://github.com/loafoe/helm-charts/releases/download/k3s-fleet-0.1.80/k3s-fleet-0.1.80.tgz
+    version: 0.1.80
   - apiVersion: v2
     appVersion: 0.90.17
     created: "2026-12-19T23:18:29.483627549Z"
@@ -4729,4 +4773,4 @@ entries:
     urls:
     - https://loafoe.github.io/helm-charts/solgate-0.0.12.tgz
     version: 0.0.12
-generated: "2026-12-19T23:18:29.484154688Z"
+generated: "2026-12-19T23:39:29.924268659Z"
