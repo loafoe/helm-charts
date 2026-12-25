@@ -44,6 +44,30 @@ oidc:
   # produce a required group's name would pass; e.g. [github]. Empty skips the check.
   allowedConnectors: []
 
+# Application access: users, groups and who may log in to which application, through Zitadel.
+access:
+  # -- Turn application access on (API pods only)
+  enabled: false
+  zitadel:
+    # -- Zitadel's public URL (it picks the instance by host name)
+    url: ""
+    # -- Project whose role keys are the groups and whose applications are the apps
+    projectId: ""
+    # -- Organization that owns the project
+    orgId: ""
+  # -- Secret holding the service user's token and the Actions target's signing key
+  existingSecret:
+    name: ""
+    tokenKey: token
+    signingKeyKey: signing-key
+  hook:
+    # -- Port of the token hook on the API Service
+    port: 8081
+    # -- Also route exactly /hooks/zitadel/claims on the HTTPRoute to the hook. Needed when
+    # Zitadel may not call private addresses (its default), which rules out the in-cluster
+    # Service URL. The hook only answers requests signed with the target's key
+    publish: false
+
 pulumi:
   # -- State backend, e.g. s3://bucket?region=eu-west-2. Empty means Pulumi Cloud
   # (set accessTokenSecret).

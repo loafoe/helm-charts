@@ -11,5 +11,10 @@ spec:
     - name: http
       port: {{ .Values.api.service.port }}
       targetPort: http
+    {{- if .Values.access.enabled }}
+    - name: hook
+      port: {{ .Values.access.hook.port }}
+      targetPort: hook
+    {{- end }}
   selector:
     {{- include "k3s-fleet.selectorLabels" (dict "ctx" . "component" "api") | nindent 4 }}

@@ -17,6 +17,15 @@ spec:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   rules:
+    {{- if and .Values.access.enabled .Values.access.hook.publish }}
+    - matches:
+        - path:
+            type: Exact
+            value: /hooks/zitadel/claims
+      backendRefs:
+        - name: {{ include "k3s-fleet.fullname" . }}-api
+          port: {{ .Values.access.hook.port }}
+    {{- end }}
     - matches:
         - path:
             type: PathPrefix

@@ -48,9 +48,27 @@ spec:
             - name: FLEET_API_MODE
               value: api
             {{- include "k3s-fleet.env" . | nindent 12 }}
+            {{- if .Values.access.enabled }}
+            - name: FLEET_API_ZITADEL_URL
+              value: {{ required "access.zitadel.url is required" .Values.access.zitadel.url | quote }}
+            - name: FLEET_API_ZITADEL_PROJECT_ID
+              value: {{ required "access.zitadel.projectId is required" .Values.access.zitadel.projectId | quote }}
+            - name: FLEET_API_ZITADEL_ORG_ID
+              value: {{ required "access.zitadel.orgId is required" .Values.access.zitadel.orgId | quote }}
+            - name: FLEET_API_ZITADEL_TOKEN_FILE
+              value: /var/run/zitadel/token
+            - name: FLEET_API_HOOK_SIGNING_KEY_FILE
+              value: /var/run/zitadel/signing-key
+            - name: FLEET_API_HOOK_LISTEN
+              value: ":8081"
+            {{- end }}
           ports:
             - name: http
               containerPort: 8080
+            {{- if .Values.access.enabled }}
+            - name: hook
+              containerPort: 8081
+            {{- end }}
           # Covers FLEET_API_DB_CONNECT_TIMEOUT: the process waits for the database before it
           # serves, and liveness must not kill it meanwhile
           startupProbe:
@@ -68,10 +86,25 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            {{- if .Values.access.enabled }}
+            - name: zitadel
+              mountPath: /var/run/zitadel
+              readOnly: true
+            {{- end }}
       volumes:
         - name: tmp
           emptyDir:
             sizeLimit: 64Mi
+        {{- if .Values.access.enabled }}
+        - name: zitadel
+          secret:
+            secretName: {{ required "access.existingSecret.name is required" .Values.access.existingSecret.name }}
+            items:
+              - key: {{ .Values.access.existingSecret.tokenKey }}
+                path: token
+              - key: {{ .Values.access.existingSecret.signingKeyKey }}
+                path: signing-key
+        {{- end }}
       {{- with $api.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
