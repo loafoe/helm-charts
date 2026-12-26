@@ -97,13 +97,19 @@ spec:
             sizeLimit: 64Mi
         {{- if .Values.access.enabled }}
         - name: zitadel
-          secret:
-            secretName: {{ required "access.existingSecret.name is required" .Values.access.existingSecret.name }}
-            items:
-              - key: {{ .Values.access.existingSecret.tokenKey }}
-                path: token
-              - key: {{ .Values.access.existingSecret.signingKeyKey }}
-                path: signing-key
+          {{- $token := required "access.existingSecret.name is required" .Values.access.existingSecret.name }}
+          projected:
+            sources:
+              - secret:
+                  name: {{ $token }}
+                  items:
+                    - key: {{ .Values.access.existingSecret.tokenKey }}
+                      path: token
+              - secret:
+                  name: {{ .Values.access.existingSecret.signingKeyName | default $token }}
+                  items:
+                    - key: {{ .Values.access.existingSecret.signingKeyKey }}
+                      path: signing-key
         {{- end }}
       {{- with $api.nodeSelector }}
       nodeSelector:
